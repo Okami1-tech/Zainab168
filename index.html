@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d2b">
+<title>Operation: Make Sarauniya Smile</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  --pink:#ff8fc8;
+  --purple:#a78bfa;
+  --deep:#170d2b;
+  --glass:rgba(255,255,255,.075);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--deep);color:white;
+ font-family:Nunito,sans-serif;min-height:100vh;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 15% 15%,#873c8a40,transparent 40%),
+ radial-gradient(ellipse at 90% 85%,#5843b640,transparent 42%);
+}
+main{position:relative;max-width:520px;margin:auto;padding:22px 17px 35px}
+header{text-align:center;padding:22px 0 17px}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#d8b5f9;font-weight:900}
+h1{
+ font-family:"Playfair Display",serif;
+ font-size:clamp(32px,8vw,48px);line-height:1.12;
+ margin:13px 0 8px;
+ background:linear-gradient(110deg,#fff,#ff9ecf,#c3a5ff);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.subtitle{font-size:13px;color:#c9b9db}
+.panel{
+ background:var(--glass);border:1px solid #ffffff19;
+ border-radius:25px;padding:17px;
+ box-shadow:0 20px 60px #0003;backdrop-filter:blur(12px);
+}
+#intro{text-align:center;padding:30px 20px}
+.hero{
+ width:125px;height:125px;border-radius:38px;margin:5px auto 20px;
+ display:grid;place-items:center;font-size:65px;
+ background:linear-gradient(145deg,#ffacd5,#9c78ee);
+ box-shadow:0 0 55px #d77dd755;
+ transform:rotate(-5deg);
+}
+h2{font-family:"Playfair Display",serif;font-size:27px;margin:10px 0}
+p{line-height:1.7;color:#d7c9e3;font-size:14px}
+button{
+ border:0;cursor:pointer;font-family:inherit;font-weight:900;
+ transition:transform .15s,filter .15s;
+}
+button:active{transform:scale(.94)}
+.primary{
+ background:linear-gradient(110deg,#ff8fc8,#a78bfa);
+ color:#24132f;padding:15px 24px;border-radius:15px;
+ width:100%;font-size:14px;letter-spacing:.6px;
+ box-shadow:0 8px 25px #d77dd733;
+}
+.small{font-size:11px;color:#bdaaca;margin-top:14px}
+#gameArea{display:none}
+.hud{display:flex;justify-content:space-between;gap:9px;margin-bottom:12px}
+.hud div{
+ flex:1;background:#ffffff0d;border:1px solid #ffffff16;
+ border-radius:13px;padding:10px;text-align:center;
+}
+.hud small{display:block;color:#bdaaca;font-size:9px;letter-spacing:1px}
+.hud strong{font-size:17px;color:#ffb0d7}
+#stageName{text-align:center;color:#d8b5f9;font-size:12px;margin:8px}
+canvas{
+ display:block;width:100%;height:auto;aspect-ratio:1/1;
+ border-radius:20px;border:1px solid #ffffff24;
+ background:#211337;touch-action:none;
+}
+.instructions{text-align:center;font-size:11px;color:#bbaacb;margin:12px 0}
+.controls{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ grid-template-rows:repeat(2,52px);gap:7px;
+ max-width:220px;margin:13px auto;
+}
+.controls button{
+ border-radius:13px;background:#ffffff12;color:white;
+ border:1px solid #ffffff20;font-size:20px;
+ touch-action:none;user-select:none;
+}
+.controls button:active{background:#b17be8}
+.controls .up{grid-column:2;grid-row:1}
+.controls .left{grid-column:1;grid-row:2}
+.controls .down{grid-column:2;grid-row:2}
+.controls .right{grid-column:3;grid-row:2}
+#finish{display:none;text-align:center;padding:27px 20px}
+.finalIcon{font-size:65px;margin:12px}
+.letter{
+ text-align:left;background:#ffffff0a;border:1px solid #ffffff17;
+ padding:20px;border-radius:17px;margin:18px 0;
+ line-height:1.9;color:#f4e9f5;font-size:14px;
+}
+#toast{
+ position:fixed;top:15px;left:50%;transform:translate(-50%,-120px);
+ background:#fff;color:#4a2457;padding:12px 20px;
+ border-radius:30px;font-weight:900;font-size:13px;
+ z-index:5;transition:transform .3s;box-shadow:0 8px 30px #0004;
+}
+#toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="toast">Beautiful! 💜</div>
+<main>
+<header>
+ <div class="eyebrow">A PRIVATE ARCADE EXPERIENCE</div>
+ <h1>Operation:<br>Make Sarauniya Smile</h1>
+ <div class="subtitle">Designed with love. Played by one queen.</div>
+</header>
+
+<section id="intro" class="panel">
+ <div class="hero">👑</div>
+ <div class="eyebrow">PLAYER ONE · SARAUNIYA</div>
+ <h2>Your mission awaits.</h2>
+ <p>
+ Somewhere in this little world, five happiness tokens are waiting
+ to be found. Collect them, avoid the mischievous clouds,
+ and unlock your final surprise.
+ </p>
+ <p>Ready, my Queen?</p>
+ <button class="primary" onclick="startGame()">START THE ADVENTURE ✦</button>
+ <div class="small">No pressure. Just a little game made for you. 💗</div>
+</section>
+
+<section id="gameArea">
+ <div class="hud">
+  <div><small>COLLECTED</small><strong id="score">0 / 5</strong></div>
+  <div><small>LEVEL</small><strong id="level">01</strong></div>
+  <div><small>ATTEMPTS</small><strong id="lives">3</strong></div>
+ </div>
+ <div id="stageName">THE LITTLE WORLD OF SARAUNIYA</div>
+ <div class="panel">
+  <canvas id="game" width="420" height="420"></canvas>
+  <div class="instructions">Move your character to collect all five tokens. Avoid the moving clouds!</div>
+  <div class="controls">
+   <button class="up" data-dir="up">↑</button>
+   <button class="left" data-dir="left">←</button>
+   <button class="down" data-dir="down">↓</button>
+   <button class="right" data-dir="right">→</button>
+  </div>
+ </div>
+</section>
+
+<section id="finish" class="panel">
+ <div class="eyebrow">MISSION ACCOMPLISHED</div>
+ <div class="finalIcon">💜</div>
+ <h2>You did it, Sarauniya!</h2>
+ <p>You collected every little piece of happiness. But here's something I want you to know...</p>
+ <div class="letter">
+  My beautiful Sarauniya,<br><br>
+  I wish I could package every beautiful feeling in the world
+  and hand it to you. I wish I could make every difficult day
+  a little lighter and every happy day even sweeter.<br><br>
+  But until I can be there beside you, I hope you never forget
+  how precious you are, how much your smile matters, and how
+  deserving you are of gentleness, happiness and peace.<br><br>
+  I pray Allah protects your heart, blesses your days,
+  grants you beautiful surprises and fills your life with barakah.<br><br>
+  This little game has an ending. My appreciation for you doesn't.
+  ❤️<br><br>
+  **Always cheering for you,**<br>
+  Muhammad.
+ </div>
+ <button class="primary" onclick="replay()">PLAY AGAIN ↻</button>
+ <div class="small">Made with love, exclusively for you. 💗</div>
+</section>
+</main>
+
+<script>
+const canvas=document.getElementById('game');
+const ctx=canvas.getContext('2d');
+const intro=document.getElementById('intro');
+const gameArea=document.getElementById('gameArea');
+const finish=document.getElementById('finish');
+const SIZE=420,CELL=42;
+let player, tokens, clouds, score, lives, level, running;
+let lastTime=0, cloudTime=0;
+
+function makeLevel(){
+ player={x:1,y:1};
+ tokens=[
+  {x:8,y:1},{x:8,y:8},{x:1,y:8},{x:5,y:4},{x:3,y:6}
+ ];
+ clouds=[
+  {x:4,y:2,dx:1,dy:0,step:0},
+  {x:6,y:7,dx:0,dy:1,step:0},
+  {x:2,y:5,dx:1,dy:0,step:0}
+ ];
+ score=0;lives=3;
+ updateHUD();
+ draw();
+}
+function startGame(){
+ intro.style.display='none';
+ finish.style.display='none';
+ gameArea.style.display='block';
+ level=1;running=true;makeLevel();
+}
+function replay(){startGame();}
+
+function updateHUD(){
+ document.getElementById('score').textContent=score+' / 5';
+ document.getElementById('level').textContent=String(level).padStart(2,'0');
+ document.getElementById('lives').textContent=lives;
+}
+function draw(){
+ ctx.clearRect(0,0,SIZE,SIZE);
+ let grad=ctx.createLinearGradient(0,0,SIZE,SIZE);
+ grad.addColorStop(0,'#2b1944');grad.addColorStop(1,'#19102f');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,SIZE,SIZE);
+
+ for(let y=0;y<10;y++)for(let x=0;x<10;x++){
+  ctx.fillStyle=(x+y)%2===0?'#ffffff08':'#ffffff03';
+  ctx.fillRect(x*CELL,y*CELL,CELL,CELL);
+ }
+ // Decorative boundaries
+ ctx.strokeStyle='#ffffff13';ctx.lineWidth=2;
+ ctx.strokeRect(3,3,414,414);
+
+ // Collectible tokens
+ tokens.forEach(t=>{
+  if(t.got)return;
+  ctx.save();ctx.translate(t.x*CELL+21,t.y*CELL+21);
+  ctx.shadowColor='#ff91ce';ctx.shadowBlur=18;
+  ctx.fillStyle='#ff9bce';
+  ctx.beginPath();ctx.arc(0,0,10,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle='#542454';ctx.font='bold 12px Nunito';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('♥',0,1);ctx.restore();
+ });
+
+ // Moving clouds
+ clouds.forEach(c=>{
+  ctx.save();ctx.translate(c.x*CELL+21,c.y*CELL+21);
+  ctx.shadowColor='#b39bfa';ctx.shadowBlur=13;
+  ctx.fillStyle='#b39bfa';
+  ctx.beginPath();ctx.arc(-8,2,10,0,Math.PI*2);
+  ctx.arc(3,-5,12,0,Math.PI*2);
+  ctx.arc(12,3,9,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+ });
+
+ // Player
+ ctx.save();
+ ctx.translate(player.x*CELL+21,player.y*CELL+21);
+ ctx.shadowColor='#ff8fc8';ctx.shadowBlur=23;
+ ctx.fillStyle='#ffacd6';
+ ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();
+ ctx.shadowBlur=0;
+ ctx.fillStyle='#442043';
+ ctx.font='20px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillText('👑',0,0);
+ ctx.restore();
+}
+function move(dx,dy){
+ if(!running)return;
+ let nx=player.x+dx,ny=player.y+dy;
+ if(nx<0||nx>9||ny<0||ny>9)return;
+ player.x=nx;player.y=ny;
+
+ let found=tokens.find(t=>!t.got&&t.x===nx&&t.y===ny);
+ if(found){
+  found.got=true;score++;toast('A little happiness collected! 💗');
+  updateHUD();
+ }
+ let hit=clouds.some(c=>c.x===nx&&c.y===ny);
+ if(hit){
+  lives--;player.x=1;player.y=1;
+  toast('Oops! Watch out for the clouds ☁️');
+  updateHUD();
+  if(lives<=0){
+   running=false;
+   setTimeout(()=>{
+    if(confirm('The clouds caught you! Try again?'))startGame();
+    else{running=true;lives=3;updateHUD();}
+   },100);
+  }
+ }
+ if(score===5){
+  running=false;
+  setTimeout(()=>{
+   gameArea.style.display='none';
+   finish.style.display='block';
+  },400);
+ }
+ draw();
+}
+function toast(message){
+ const el=document.getElementById('toast');
+ el.textContent=message;el.classList.add('show');
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.classList.remove('show'),1200);
+}
+document.addEventListener('keydown',e=>{
+ const map={
+  ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],
+  ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]
+ };
+ if(map[e.key]){
+  e.preventDefault();move(...map[e.key]);
+ }
+});
+document.querySelectorAll('[data-dir]').forEach(btn=>{
+ const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+ let interval;
+ const act=()=>move(...dirs[btn.dataset.dir]);
+ btn.addEventListener('pointerdown',e=>{
+  e.preventDefault();act();
+  interval=setInterval(act,170);
+ });
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>
+  btn.addEventListener(ev,()=>clearInterval(interval))
+ );
+});
+
+// Clouds move independently and bounce within the arena.
+function animate(time){
+ if(running&&time-cloudTime>650){
+  cloudTime=time;
+  clouds.forEach((c,i)=>{
+   let nx=c.x+c.dx,ny=c.y+c.dy;
+   if(nx<0||nx>9||ny<0||ny>9){
+    c.dx=-c.dx;c.dy=-c.dy;
+    nx=c.x+c.dx;ny=c.y+c.dy;
+   }
+   if(nx===player.x&&ny===player.y){
+    c.dx=-c.dx;c.dy=-c.dy;return;
+   }
+   c.x=nx;c.y=ny;
+  });
+  draw();
+ }
+ requestAnimationFrame(animate);
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
